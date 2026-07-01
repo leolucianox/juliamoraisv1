@@ -7,12 +7,12 @@ interface PillButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  "inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-medium tracking-body transition-colors duration-300 ease-[cubic-bezier(0.84,0,0.16,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+  "inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-medium tracking-body transition-colors duration-300 ease-[cubic-bezier(0.84,0,0.16,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 
 const variants: Record<Variant, string> = {
-  solid: "bg-ink text-paper hover:bg-vermilion",
+  solid: "bg-ink text-paper hover:bg-terracotta",
   outline: "border border-grid text-ink hover:border-ink",
-  accent: "bg-vermilion text-paper hover:opacity-90",
+  accent: "bg-terracotta text-paper hover:opacity-90",
 };
 
 // Shared pill-shaped button used for CTAs across the site.

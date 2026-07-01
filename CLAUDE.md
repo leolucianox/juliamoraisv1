@@ -4,15 +4,15 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-**Grafema** — a fictional independent **type foundry** website, built as a frontend / design-engineering portfolio piece. All content, typeface names and people are fictitious. The signature feature is a **live type tester**.
+**Julia Morais Tattoo** — a fictional tattoo artist's portfolio site (fine line / delicate tattoos, São Paulo), built as a frontend / design-engineering portfolio piece. All content, the artist and her studio are fictitious.
 
-The visual system is "Swiss / Bauhaus editorial": a registration/baseline grid, CMYK registration-mark color blocks, a high-contrast display serif, a grotesque for UI and a mono for specs.
+The visual system kept the original "Swiss / Bauhaus editorial" structure (registration/baseline grid, a high-contrast display serif, a grotesque for UI, a mono for specs) but swapped the CMYK proofing palette for a warm pastel one — sand paper, terracotta/blush/sand accents in light mode, warm charcoal in dark mode — and added real (Unsplash, hotlinked) photography.
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v3** (do NOT upgrade to v4 — it breaks the JS config in `tailwind.config.ts`)
-- **next-intl** (i18n PT/EN), **next-themes** (dark mode), **next-mdx-remote** + **gray-matter** (journal)
+- **next-intl** (i18n PT/EN), **next-themes** (dark mode)
 - **Framer Motion** (keep on v11), **Lucide** icons
 - Fonts via `next/font/google`: Fraunces (display, variable), Space Grotesk (UI), JetBrains Mono (specs)
 
@@ -30,13 +30,12 @@ npx tsc --noEmit # type-check
 ## Architecture
 
 - Routing is locale-prefixed: every page lives under `app/[locale]/` (`pt` default, `en`). There is no `app/layout.tsx` — `app/[locale]/layout.tsx` is the root layout (renders `<html>`, fonts, providers, nav, footer).
-- i18n config in `i18n/` (`routing.ts`, `request.ts`, `navigation.ts`) + `middleware.ts`. UI strings in `messages/{pt,en}.json`.
+- i18n config in `i18n/` (`routing.ts`, `request.ts`, `navigation.ts`) + `proxy.ts` (Next.js's middleware/proxy convention). UI strings in `messages/{pt,en}.json`.
   - Use `Link`, `useRouter`, `usePathname` from `@/i18n/navigation` (NOT `next/link` / `next/navigation`) so locale is preserved.
   - Pages are `async`, `await params`, then call `setRequestLocale(locale)`. Use `getTranslations` in async components and `useTranslations` in sync server/client components.
-- Design tokens are CSS vars in `app/globals.css` (light + `.dark`), surfaced to Tailwind as `bg-paper`, `text-ink`, `border-grid`, `bg-vermilion`, `bg-proof-blue`, `bg-proof-yellow`. Add new colors via vars, not hardcoded hex.
-- The catalog (`lib/typefaces.ts`) maps fictional family names → real Google fonts via a CSS variable. Core faces (Fraunces/Grotesk/Mono) load globally; extra catalog faces load only on `/typefaces` routes via `lib/catalog-fonts.ts` (`catalogFontVars`) to keep other pages light.
-- The signature feature is `components/type-tester/` (tester + glyph grid + waterfall). The tester specimen is an **uncontrolled `contentEditable`** surface; controls drive inline style only.
-- Journal posts are MDX in `content/journal/*.mdx` (frontmatter: title/date/author/excerpt), read by `lib/journal.ts`, rendered with `next-mdx-remote/rsc` and `components/ui/mdx.tsx`.
+- Design tokens are CSS vars in `app/globals.css` (light + `.dark`), surfaced to Tailwind as `bg-paper`, `text-ink`, `border-grid`, `bg-terracotta`, `bg-blush`, `bg-sand`. Add new colors via vars, not hardcoded hex.
+- Photography is hotlinked from `images.unsplash.com` via `next/image` (`next.config.mjs` whitelists the host). Image URLs live in `lib/work.ts` (tattoo gallery, with a `region` tag for the `/trabalhos` filter) and `lib/photos.ts` (hero/about/studio atmosphere shots). Credits are kept as comments in those files.
+- Contact is a WhatsApp hand-off, no backend: `lib/whatsapp.ts` builds the message and the `wa.me` link; `components/forms/contact-form.tsx` is the home page form, `components/sections/license-cta.tsx` fires a default message directly. The number lives in `lib/brand.ts` (`whatsappDigits`) — currently a placeholder.
 
 ## Conventions
 

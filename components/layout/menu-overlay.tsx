@@ -13,10 +13,8 @@ import { useMenu } from "./menu-context";
 
 const links = [
   { href: "/", key: "home" },
-  { href: "/typefaces", key: "typefaces" },
-  { href: "/foundry", key: "foundry" },
-  { href: "/journal", key: "journal" },
-  { href: "/in-use", key: "inUse" },
+  { href: "/trabalhos", key: "trabalhos" },
+  { href: "/sobre", key: "sobre" },
 ] as const;
 
 // Global navigation overlay: blurred backdrop + focused left panel with large
@@ -59,7 +57,7 @@ export function MenuOverlay() {
                 <li key={link.href} className="border-b border-grid">
                   <Link
                     href={link.href}
-                    className="group flex items-center justify-between px-global py-6 font-display text-3xl tracking-tightest text-ink transition-colors hover:text-vermilion"
+                    className="group flex items-center justify-between px-global py-6 font-display text-3xl tracking-tightest text-ink transition-colors hover:text-terracotta"
                   >
                     {t(link.key)}
                     <ArrowUpRight className="h-6 w-6 -translate-x-2 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
@@ -74,11 +72,13 @@ export function MenuOverlay() {
                 <ThemeToggle />
               </div>
               <p className="mb-4 max-w-xs text-sm tracking-body text-muted">
-                {tHome("ctaBody")}
+                {tHome("finalCtaBody")}
               </p>
-              <PillButton variant="accent" className="w-full">
-                {tHome("ctaButton")}
-              </PillButton>
+              <Link href="/#contato">
+                <PillButton variant="accent" className="w-full">
+                  {tHome("finalCtaButton")}
+                </PillButton>
+              </Link>
             </div>
           </motion.nav>
         </motion.div>

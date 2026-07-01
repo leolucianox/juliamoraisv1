@@ -16,9 +16,9 @@ const config: Config = {
         ink: "var(--ink)",
         grid: "var(--grid)",
         muted: "var(--muted)",
-        vermilion: "var(--vermilion)",
-        "proof-blue": "var(--proof-blue)",
-        "proof-yellow": "var(--proof-yellow)",
+        terracotta: "var(--terracotta)",
+        blush: "var(--blush)",
+        sand: "var(--sand)",
       },
       fontFamily: {
         // grotesque UI (≈ Space Grotesk), display serif (Fraunces, variable),

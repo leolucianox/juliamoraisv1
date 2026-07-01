@@ -1,7 +1,7 @@
 export interface FilledCell {
   col: number; // 1-based
   row: number; // 1-based
-  color: "vermilion" | "proof-blue" | "proof-yellow";
+  color: "terracotta" | "blush" | "sand";
 }
 
 interface CheckerGridProps {
@@ -12,9 +12,9 @@ interface CheckerGridProps {
 }
 
 const colorMap: Record<FilledCell["color"], string> = {
-  vermilion: "bg-vermilion",
-  "proof-blue": "bg-proof-blue",
-  "proof-yellow": "bg-proof-yellow",
+  terracotta: "bg-terracotta",
+  "blush": "bg-blush",
+  "sand": "bg-sand",
 };
 
 // Baseline / registration grid with selectively filled cells. The signature

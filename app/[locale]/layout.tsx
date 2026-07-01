@@ -31,13 +31,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://grafema.vercel.app"),
+  metadataBase: new URL("https://juliamoraistattoo.vercel.app"),
   title: {
-    default: `${brand.name} — Type Foundry`,
+    default: `${brand.name} — Tatuadora`,
     template: `%s — ${brand.name}`,
   },
   description:
-    "Grafema is an independent type foundry. Contemporary typeface families for brands, editorial and screens.",
+    "Julia Morais tatua fine line e desenhos delicados em estúdio próprio na Vila Madalena, São Paulo.",
 };
 
 export function generateStaticParams() {

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://grafema.vercel.app";
+const BASE = "https://juliamoraistattoo.vercel.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {

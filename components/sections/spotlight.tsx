@@ -1,13 +1,13 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { PillButton } from "@/components/ui/pill-button";
-import { getTypeface } from "@/lib/typefaces";
+import { photos } from "@/lib/photos";
 
-// A single featured family shown large. Uses a core face so the homepage stays
-// light on font payload.
+// "About Julia" teaser — short bio + CTA to the full /sobre page, with a
+// large atmosphere photo standing in for the old typeface specimen.
 export function Spotlight() {
   const t = useTranslations("home");
-  const tf = getTypeface("grafema-display")!;
 
   return (
     <section className="border-t border-grid">
@@ -15,28 +15,30 @@ export function Spotlight() {
         <div className="flex flex-col justify-between gap-10 border-grid px-global py-16 md:border-r">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              {t("spotlightKicker")}
+              {t("aboutKicker")}
             </span>
             <h2 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.02] tracking-tightest text-ink">
-              {tf.name}
+              {t("aboutTitle")}
+              <br />
+              {t("aboutTitle2")}
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed tracking-body text-muted">
-              {tf.description}
+              {t("aboutBody")}
             </p>
           </div>
-          <Link href={`/typefaces/${tf.slug}`} className="self-start">
-            <PillButton variant="outline">{t("spotlightCta")}</PillButton>
+          <Link href="/sobre" className="self-start">
+            <PillButton variant="outline">{t("aboutCta")}</PillButton>
           </Link>
         </div>
 
-        <div className="flex items-center justify-center overflow-hidden px-global py-16">
-          <span
-            className="text-[clamp(7rem,20vw,16rem)] leading-none text-vermilion"
-            style={{ fontFamily: tf.cssVar }}
-            aria-hidden="true"
-          >
-            Aa
-          </span>
+        <div className="relative min-h-[360px] overflow-hidden md:min-h-0">
+          <Image
+            src={photos.aboutPortrait}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
       </div>
     </section>

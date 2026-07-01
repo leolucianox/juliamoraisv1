@@ -1,33 +1,26 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LogoMark } from "@/components/ui/logo-mark";
-import { PillButton } from "@/components/ui/pill-button";
-import { CheckerGrid } from "@/components/ui/checker-grid";
 import { brand } from "@/lib/brand";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const columns = [
   {
     titleKey: "columnsExplore",
     links: [
-      { label: "Typefaces", href: "/typefaces" },
-      { label: "In use", href: "/in-use" },
-      { label: "Journal", href: "/journal" },
+      { label: "Trabalhos", href: "/trabalhos" },
+      { label: "Sobre", href: "/sobre" },
     ],
   },
   {
-    titleKey: "columnsFoundry",
+    titleKey: "columnsStudio",
     links: [
-      { label: "About", href: "/foundry" },
-      { label: "Designers", href: "/foundry" },
-      { label: "Contact", href: "/foundry" },
-    ],
-  },
-  {
-    titleKey: "columnsLegal",
-    links: [
-      { label: "License", href: "/foundry" },
-      { label: "Terms", href: "/foundry" },
-      { label: "Privacy", href: "/foundry" },
+      { label: "Como funciona", href: "/sobre#atendimento" },
+      {
+        label: "Fale no WhatsApp",
+        href: buildWhatsAppUrl("Olá, Julia! Vim pelo site e quero saber mais."),
+        external: true,
+      },
     ],
   },
 ] as const;
@@ -38,65 +31,48 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-grid">
       <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr]">
-        {/* Brand + newsletter */}
-        <div className="flex flex-col justify-between gap-12 border-grid px-global py-14 md:border-r">
-          <div>
-            <LogoMark withSquares />
-            <p className="mt-4 max-w-xs text-sm tracking-body text-muted">
-              {t("tagline")}
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-display text-xl tracking-tightest text-ink">
-              {t("newsletterTitle")}
-            </h3>
-            <form
-              className="mt-4 flex max-w-md items-stretch gap-2"
-              action="#"
-            >
-              <input
-                type="email"
-                required
-                placeholder={t("newsletterPlaceholder")}
-                aria-label={t("newsletterTitle")}
-                className="min-w-0 flex-1 border border-grid bg-transparent px-4 py-3 text-sm tracking-body text-ink outline-none placeholder:text-muted focus:border-ink"
-              />
-              <PillButton type="submit" variant="solid">
-                {t("subscribe")}
-              </PillButton>
-            </form>
-          </div>
+        {/* Brand */}
+        <div className="flex flex-col justify-center gap-4 border-grid px-global py-14 md:border-r">
+          <LogoMark withSquares />
+          <p className="max-w-xs text-sm tracking-body text-muted">
+            {t("tagline")}
+          </p>
         </div>
 
         {/* Link columns */}
-        <div className="relative px-global py-14">
-          <CheckerGrid
-            cols={6}
-            rows={6}
-            className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          />
-          <div className="relative grid grid-cols-3 gap-6">
-            {columns.map((col) => (
-              <div key={col.titleKey}>
-                <h4 className="mb-3 font-mono text-xs uppercase tracking-wide text-muted">
-                  {t(col.titleKey)}
-                </h4>
-                <ul className="space-y-2">
-                  {col.links.map((link, i) => (
+        <div className="grid grid-cols-2 gap-6 px-global py-14">
+          {columns.map((col) => (
+            <div key={col.titleKey}>
+              <h4 className="mb-3 font-mono text-xs uppercase tracking-wide text-muted">
+                {t(col.titleKey)}
+              </h4>
+              <ul className="space-y-2">
+                {col.links.map((link, i) =>
+                  "external" in link && link.external ? (
+                    <li key={`${link.label}-${i}`}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm tracking-body text-ink transition-colors hover:text-terracotta"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ) : (
                     <li key={`${link.label}-${i}`}>
                       <Link
                         href={link.href}
-                        className="text-sm tracking-body text-ink transition-colors hover:text-vermilion"
+                        className="text-sm tracking-body text-ink transition-colors hover:text-terracotta"
                       >
                         {link.label}
                       </Link>
                     </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+                  ),
+                )}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -104,7 +80,7 @@ export function SiteFooter() {
         <span>
           &copy; {new Date().getFullYear()} {brand.name}. {t("rights")}
         </span>
-        <span className="text-vermilion">{brand.domain}</span>
+        <span className="text-terracotta">{brand.domain}</span>
       </div>
     </footer>
   );

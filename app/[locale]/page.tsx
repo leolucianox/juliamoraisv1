@@ -1,11 +1,11 @@
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/sections/hero";
 import { Manifesto } from "@/components/sections/manifesto";
-import { CollectionHome } from "@/components/sections/collection-home";
+import { WorkPreview } from "@/components/sections/work-preview";
 import { Spotlight } from "@/components/sections/spotlight";
-import { TryTester } from "@/components/sections/try-tester";
-import { InUseMarquee } from "@/components/sections/in-use-marquee";
-import { LicenseCta } from "@/components/sections/license-cta";
+import { ContactSection } from "@/components/sections/contact-section";
+import { TestimonialsMarquee } from "@/components/sections/testimonials-marquee";
+import { FinalCta } from "@/components/sections/final-cta";
 
 export default async function Home({
   params,
@@ -19,11 +19,11 @@ export default async function Home({
     <main className="w-full">
       <Hero />
       <Manifesto />
-      <CollectionHome />
+      <WorkPreview />
       <Spotlight />
-      <TryTester />
-      <InUseMarquee />
-      <LicenseCta />
+      <ContactSection />
+      <TestimonialsMarquee />
+      <FinalCta />
     </main>
   );
 }

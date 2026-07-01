@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { LogoMark } from "@/components/ui/logo-mark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { LocaleSwitch } from "@/components/ui/locale-switch";
+import { brand } from "@/lib/brand";
 import { useMenu } from "./menu-context";
 
 // Floating brand card (top-left, doubles as menu trigger) + floating theme and
@@ -17,7 +18,7 @@ export function Navbar() {
   return (
     <>
       <div className="fixed left-global top-global z-[60] flex items-center gap-5 border border-grid bg-paper px-5 py-3">
-        <Link href="/" aria-label="Grafema — home" className="flex items-center">
+        <Link href="/" aria-label={`${brand.name} — home`} className="flex items-center">
           <LogoMark />
         </Link>
         <button

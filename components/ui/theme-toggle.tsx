@@ -11,6 +11,7 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
   const t = useTranslations("nav");
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- mount flag is the documented next-themes hydration-mismatch guard
   useEffect(() => setMounted(true), []);
 
   const isDark = mounted && resolvedTheme === "dark";

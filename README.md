@@ -1,24 +1,23 @@
-# Grafema — Type Foundry
+# Julia Morais — Tattoo Portfolio
 
-Site fictício de uma **fundição tipográfica**, construído como peça de portfólio de frontend / design engineering. A fundação visual nasceu de um clone de landing page e foi transformada num produto próprio, multi-página, com uma feature interativa de destaque.
+Site fictício de uma **tatuadora fine line** em São Paulo, construído como peça de portfólio de frontend / design engineering. Todo o conteúdo, a artista e o estúdio são fictícios.
 
-> Fictional **type foundry** website, built as a frontend / design-engineering portfolio piece. Originally a landing-page clone, rebranded into an original multi-page product with a signature interactive feature.
+> Fictional **fine-line tattoo artist** portfolio site, built as a frontend / design-engineering portfolio piece. All content, the artist and her studio are fictitious.
 
 ## Destaques / Highlights
 
-- **Testador de fontes ao vivo** (peça central): texto editável + controles de tamanho, peso (eixo variável), entreletra, entrelinha, alinhamento, caixa e ligaduras, com glyph grid e waterfall.
-- **Multi-página**: Home, Catálogo, Specimen, Fundição, Diário (Journal) e Em uso.
+- **Multi-página**: Home, Trabalhos (galeria filtrável por região do corpo) e Sobre.
+- **Contato via WhatsApp**, sem backend — formulário monta a mensagem e abre o `wa.me`.
 - **Dark mode** com tokens via CSS vars (`next-themes`, sem flash).
 - **i18n PT/EN** com `next-intl` (`app/[locale]`, middleware, troca de idioma preservando a rota).
-- **Diário em MDX** (`next-mdx-remote` + `gray-matter`, frontmatter).
 - **SEO**: Metadata API, OG dinâmico (`next/og`), `sitemap.ts`, `robots.ts`.
-- **Sistema de design** reutilizável: grade de registro, marcas CMYK, serif display + grotesca + mono.
+- **Sistema de design** editorial: grade de registro, paleta pastel quente (terracota/blush/sand), serif display + grotesca + mono.
 
 ## Stack
 
-Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · next-intl · next-themes · next-mdx-remote · Lucide.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v3 · Framer Motion · next-intl · next-themes · Lucide.
 
-Tipografia (Google Fonts): **Fraunces** (display, variável), **Space Grotesk** (UI), **JetBrains Mono** (specs); famílias do catálogo carregadas sob demanda.
+Tipografia (Google Fonts): **Fraunces** (display, variável), **Space Grotesk** (UI), **JetBrains Mono** (specs).
 
 ## Rodando localmente
 
@@ -31,22 +30,21 @@ npm run build    # build de produção (pare o dev server antes no Windows)
 ## Estrutura
 
 ```
-app/[locale]/        layout (fontes + providers) + páginas (home, typefaces, foundry, journal, in-use)
+app/[locale]/        layout (fontes + providers) + páginas (home, trabalhos, sobre)
 components/
-  type-tester/       testador ao vivo, glyph grid, waterfall
-  sections/          seções da home + grid do catálogo
-  layout/            navbar flutuante, menu overlay, footer
-  ui/                logo, botão, grade, theme-toggle, locale-switch, MDX
-i18n/                routing, request, navigation (next-intl)
-lib/                 brand, typefaces (catálogo), catalog-fonts, journal, motion
-messages/            pt.json, en.json
-content/journal/     posts MDX
+  forms/              formulário de contato (WhatsApp)
+  sections/           seções da home + páginas
+  layout/             navbar flutuante, menu overlay, footer
+  ui/                 logo, botão, grade, theme-toggle, locale-switch
+i18n/                 routing, request, navigation (next-intl)
+lib/                  brand, work (galeria), photos, testimonials, whatsapp, motion
+messages/             pt.json, en.json
 ```
 
 ## Deploy
 
-Pronto para a **Vercel** (zero config). Após conectar o repositório, ajuste o domínio em `app/sitemap.ts` / `app/robots.ts`.
+Pronto para a **Vercel** (zero config). Após conectar o repositório, ajuste o domínio em `app/sitemap.ts`, `app/robots.ts` e `metadataBase` em `app/[locale]/layout.tsx`.
 
 ---
 
-*Conteúdo, nomes e tipos do catálogo são fictícios.*
+*Conteúdo, nome e estúdio são fictícios.*

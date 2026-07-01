@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 /* ----------------------------------------------------------------------------
-   Grafema — design tokens
-   Palette derived from offset-printing / registration marks (CMYK proofing).
+   Julia Morais Tattoo — design tokens
+   Warm pastel palette: sand paper, blush and terracotta accents.
    Tokens are CSS vars so the .dark class can swap ink<->paper cleanly.
 ---------------------------------------------------------------------------- */
 :root {
-  --paper: #fcfcfa;
-  --ink: #141414;
-  --grid: #dbdbd6;
-  --muted: #6b6b66;
+  --paper: #f8efe2;
+  --ink: #271d18;
+  --grid: #e8dac8;
+  --muted: #8d7c6c;
 
-  --vermilion: #f23005; /* signature accent — registration red */
-  --proof-blue: #1f4fff;
-  --proof-yellow: #ffd400;
+  --terracotta: #bf6248; /* signature accent — CTAs, hover, selection */
+  --blush: #e3a6a0;
+  --sand: #d3a464;
 
   --nav-height: 69px;
   --size-padding-global: 1.875rem; /* 30px */
@@ -23,15 +23,28 @@
 }
 
 .dark {
-  --paper: #141414;
-  --ink: #fcfcfa;
-  --grid: #2a2a2a;
-  --muted: #9a9a93;
-  /* accents stay identical — they pop on both grounds */
+  --paper: #1c1411;
+  --ink: #f3e9dd;
+  --grid: #3a2c24;
+  --muted: #ab9c8c;
+
+  --terracotta: #a85a42;
+  --blush: #c98884;
+  --sand: #b8915a;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -45,7 +58,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--vermilion);
+  background-color: var(--terracotta);
   color: var(--paper);
 }
 
